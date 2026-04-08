@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thảo yêu Đoàn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Agbalumo&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            overflow-y: auto;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            font-family: 'Arial', sans-serif;
+            padding: 30px 0;
+            min-height: 100vh;
+        }
+
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.8;
+            will-change: transform;
+        }
+
+        .photo {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Các loại trái tim khác nhau */
+        .heart-solid-red {
+            color: #DC143C;
+        }
+
+        .heart-solid-pink {
+            color: #FF1493;
+        }
+
+        .heart-solid-lightpink {
+            color: #FF69B4;
+        }
+
+        .heart-solid-coral {
+            color: #FF6347;
+        }
+
+        .heart-outline {
+            color: #FF85C0;
+        }
+
+        .heart-outline2 {
+            color: #FF1493;
+        }
+
+        .heart-dark {
+            color: #8B0000;
+        }
+
+        /* Container chứa nội dung */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 920px;
+            width: 85%;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 32px rgba(255, 20, 147, 0.2);
+        }
+
+        .title {
+            font-size: 2.5em;
+            color: #FF1493;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+            animation: titleGlow 2s ease-in-out infinite;
+            font-family: Alex Brush, cursive;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 20, 147, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(255, 20, 147, 0.8); }
+        }
+
+        .names {
+            font-size: 1.2em;
+            color: #FFB6C1;
+            margin-bottom: 20px;
+            line-height: 1;
+            text-align: left;
+            padding-left: 20px;
+            font-family: 'Agbalumo', sans-serif;
+        }
+
+        .heart-icon {
+            display: inline-block;
+            margin: 0 10px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .message {
+            color: #FFB6C1;
+            font-size: 0.875em;
+            line-height: 1.9;
+            margin-top: 20px;
+            font-family: 'Agbalumo', sans-serif;
+            text-align: left;
+        }
+        
+        .message p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1em;
+            border: 2px solid #FF1493;
+            background: rgba(255, 20, 147, 0.8);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Agbalumo', sans-serif;
+        }
+
+        button:hover {
+            background: #FF1493;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 20, 147, 0.6);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-background" id="heartsContainer"></div>
+    <div id="photosContainer"></div>
+
+    <div class="container">
+        <h1 class="title">💕 Yêu Anh 💕</h1>
+        
+        <div class="names">
+            <div>From Tran Thu Thao</div><br>
+            <div>To Pham Van Doan</div>
+        </div>
+
+        <div class="message">
+            <p>Anh iu thân mến,</p>
+            <p>Em muốn cảm ơn anh vì đã luôn kiên nhẫn và bao dung với em trong suốt một năm vừa qua. Em biết tính em nhiều lúc nóng nảy, lại còn hay 'hỗn' và nói những lời làm anh buồn lòng. Em thực sự xin lỗi anh vì những khoảnh khắc thiếu kiềm chế đó. Cảm ơn anh đã không chấp nhặt và vẫn yêu thương em.</p>
+            <p>Em muốn anh biết rằng, dù em có thế nào thì em vẫn luôn trân trọng anh. Bất cứ khi nào anh cần, dù là chuyện vui hay chuyện buồn, hay chỉ là cần người lắng nghe, hãy nhắn tin cho em ngay nhé. Em luôn ở đây, sẵn sàng dành thời gian cho anh, như cách anh đã luôn dành cho em.</p>
+            <p>Năm mới này em muốn chúc anh và gia đình luôn mạnh khỏe, luôn là điểm tựa vững chắc cho cả hai, mong rằng năm mới tới đây em và anh sẽ cố gắng và đạt được nhiều mục tiêu cá nhân và vẫn luôn bên nhau.</p>
+            <p>Thương anh nhiều</p>
+            <p>Trần Thu Thảo</p>
+        </div>
+
+        <div class="button-group">
+            <button onclick="playPhotoShow()" style="background: #1E90FF; border-color: #1E90FF;">💙</button>
+            <button onclick="playHeartBeat()">❤️</button>
+        </div>
+    </div>
+
+    <script>
+        const heartTypes = [
+            '❤️',      // Trái tim đỏ solid
+            '💕',      // Hai trái tim
+            '💖',      // Trái tim lấp lánh
+            '💗',      // Trái tim đập
+            '💓',      // Trái tim nhịp
+            '💝',      // Trái tim với quà
+            '♥',       // Unicode heart solid
+            '🧡',      // Trái tim cam
+            '🤍'       // Trái tim trắng
+        ];
+
+        const colors = [
+            '#DC143C',  // Crimson
+            '#FF1493',  // Deep Pink
+            '#FF69B4',  // Hot Pink
+            '#FF6347',  // Tomato
+            '#FF85C0',  // Light Pink
+            '#8B0000',  // Dark Red
+            '#CD5C5C',  // Indian Red
+            '#FF4500',  // Orange Red
+            '#FF00FF'   // Magenta
+        ];
+
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            
+            // Chọn ngẫu nhiên biểu tượng trái tim
+            heart.textContent = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            // Kích cỡ ngẫu nhiên
+            const size = Math.random() * 60 + 15; // 15px to 75px
+            heart.style.fontSize = size + 'px';
+            
+            // Vị trí ngẫu nhiên
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            
+            // Độ trong suốt ngẫu nhiên
+            heart.style.opacity = Math.random() * 0.6 + 0.3;
+            
+            // Animation duration ngẫu nhiên
+            const duration = Math.random() * 4 + 3; // 3s to 7s
+            
+            // Chỉ sử dụng kiểu float up
+            heart.style.animation = `floatUp ${duration}s ease-in-out infinite`;
+            
+            heartsContainer.appendChild(heart);
+            
+            // Xóa trái tim sau một thời gian để không bị quá tải
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000 + 1000);
+        }
+
+        // Animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                0% {
+                    transform: translateY(0) scale(1);
+                    opacity: 0.3;
+                }
+                50% {
+                    opacity: 0.8;
+                }
+                100% {
+                    transform: translateY(-100px) scale(0.8);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes bounce {
+                0%, 100% {
+                    transform: translateY(0);
+                }
+                25% {
+                    transform: translateY(-15px);
+                }
+                50% {
+                    transform: translateY(0);
+                }
+                75% {
+                    transform: translateY(-8px);
+                }
+            }
+
+            @keyframes rotateFloat {
+                0% {
+                    transform: translateY(0) rotate(0deg) scale(1);
+                    opacity: 0.3;
+                }
+                50% {
+                    opacity: 0.8;
+                }
+                100% {
+                    transform: translateY(-80px) rotate(360deg) scale(0.7);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes wave {
+                0% {
+                    transform: translateY(0) translateX(0);
+                    opacity: 0.3;
+                }
+                25% {
+                    transform: translateY(-10px) translateX(10px);
+                }
+                50% {
+                    transform: translateY(-20px) translateX(0);
+                    opacity: 0.8;
+                }
+                75% {
+                    transform: translateY(-10px) translateX(-10px);
+                }
+                100% {
+                    transform: translateY(0) translateX(0);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes photoFade {
+                0% {
+                    opacity: 0;
+                    transform: scale(0.8);
+                }
+                20% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+                80% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: scale(0.8);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Tạo trái tim liên tục
+        function startHeartAnimation() {
+            createHeart();
+            setTimeout(startHeartAnimation, Math.random() * 150 + 80);
+        }
+
+        startHeartAnimation();
+
+        // Nút nhịp tim (tạo hiệu ứng nhịp tim)
+        function playHeartBeat() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => createHeart(), i * 40);
+            }
+        }
+
+        // Hàm hiển thị ảnh
+        function showPhoto() {
+            const photosContainer = document.getElementById('photosContainer');
+            const photo = document.createElement('img');
+            
+            // Chọn ảnh ngẫu nhiên
+            const randomNum = Math.floor(Math.random() * 78) + 1;
+            photo.src = `./ (${randomNum}).jpg`;
+            photo.className = 'photo';
+            photo.onerror = function() {
+                console.log('Lỗi load ảnh:', photo.src);
+                this.remove();
+            };
+            
+            // Vị trí ngẫu nhiên
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 200);
+            photo.style.left = x + 'px';
+            photo.style.top = y + 'px';
+            
+            // Animation duration
+            const duration = 3;
+            photo.style.animation = `photoFade ${duration}s ease-in-out forwards`;
+            
+            photosContainer.appendChild(photo);
+            
+            // Xóa ảnh sau animation
+            setTimeout(() => {
+                photo.remove();
+            }, duration * 1000);
+        }
+
+        // Nút hiển thị ảnh
+        function playPhotoShow() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => showPhoto(), i * 300);
+            }
+        }
+
+        // Responsive - tạo lại trái tim khi resize
+        window.addEventListener('resize', () => {
+            // Giữ animation tiếp tục
+        });
+    </script>
+</body>
+</html>
